@@ -1,0 +1,15 @@
+<div class="addnote">
+  <input type="text" [(ngModel)]="text" />
+  <button (click)="addNote()">Add Note</button>
+</div>
+
+<div class="container">
+  <div class="notStarted">
+    @for (note of db.notes; track $index) {
+      <div class="note" cdkDrag>
+        <p>{{ note }}</p>
+        <button (click)="db.deleteNote($index)">Delete Note</button>
+      </div>
+    }
+  </div>
+</div>
